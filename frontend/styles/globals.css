@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+
+/* ─── Design Tokens — Dark Mode ─────────────────────────────── */
+:root {
+  /* Surfaces */
+  --bg:           #0F0F0E;
+  --bg-elevated:  #161615;
+  --bg-card:      #1C1C1A;
+  --bg-hover:     #222220;
+  --bg-active:    #2C2C2A;
+
+  /* Borders */
+  --border:       #272725;
+  --border-mid:   #343432;
+  --border-strong:#484846;
+
+  /* Text */
+  --text-primary:   #EEEDEA;
+  --text-secondary: #8A8980;
+  --text-muted:     #555450;
+  --text-faint:     #333230;
+
+  /* Accent — brighter for dark background */
+  --accent:         #5080C0;
+  --accent-light:   #0C1A30;
+  --accent-hover:   #6090D0;
+  --accent-text:    #7AAAE0;
+
+  /* Status */
+  --success:        #22C55E;
+  --success-light:  #061409;
+  --success-mid:    #15803D;
+  --danger:         #EF4444;
+  --danger-light:   #1F0606;
+
+  /* Priority */
+  --priority-high:        #FB923C;
+  --priority-high-light:  #1C0A02;
+  --priority-high-border: #7C3010;
+  --priority-medium:      #5080C0;
+  --priority-medium-light:#0C1A30;
+  --priority-medium-border:#1E3A60;
+  --priority-low:         #6B7280;
+  --priority-low-light:   #181A1E;
+  --priority-low-border:  #2E3038;
+
+  /* Heatmap */
+  --heat-empty:    #1C1C1A;
+  --heat-border:   #272725;
+  --heat-green-1:  #0D4429;
+  --heat-green-2:  #166534;
+  --heat-green-3:  #16A34A;
+  --heat-green-4:  #22C55E;
+  --heat-red-1:    #3B0808;
+  --heat-red-2:    #7F1D1D;
+  --heat-red-3:    #B91C1C;
+  --heat-red-4:    #EF4444;
+
+  /* Typography */
+  --font: 'Sora', system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --max-w:   900px;
+  --nav-h:   52px;
+
+  /* Motion */
+  --ease:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+a  { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+input, textarea { font-family: inherit; }
+ul, ol { list-style: none; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection { background: var(--accent-light); color: var(--accent-text); }
+
+/* ─── Focus ──────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ─── Keyframes ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes checkPop {
+  0%  { transform: scale(0.5); }
+  70% { transform: scale(1.2); }
+  100%{ transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }

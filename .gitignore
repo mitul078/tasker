@@ -1,0 +1,29 @@
+backend/node_modules
+backend/.env
+
+# frontend dependencies
+frontend/node_modules
+
+# next build files
+frontend/.next
+frontend/out
+
+# env files
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# editor files
+.vscode
+.idea
+
+# OS files
+.DS_Store
+Thumbs.db
